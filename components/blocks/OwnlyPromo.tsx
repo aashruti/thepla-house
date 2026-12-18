@@ -65,6 +65,9 @@ export function OwnlyPromo() {
     let startedAt = 0;
     let timer: ReturnType<typeof setTimeout> | undefined;
     const show = () => {
+      // Once shown, coming back to the tab must not start the timer again: it
+      // would fire at once and reopen a prompt the visitor may have closed.
+      document.removeEventListener("visibilitychange", onVisibility);
       write(() => sessionStorage, SESSION_KEY, "1");
       setOpen(true);
       track("ownly_promo_shown", pathname);
